@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BusLens">
+  <circle cx="27" cy="27" r="16" fill="none" stroke="#cfe0f5" stroke-width="5"/>
+  <line x1="38" y1="38" x2="48" y2="48" stroke="#cfe0f5" stroke-width="7" stroke-linecap="round"/>
+  <rect x="18" y="26" width="5" height="9" rx="1" fill="#f4b942"/>
+  <rect x="25" y="21" width="5" height="14" rx="1" fill="#f4b942"/>
+  <rect x="32" y="16" width="5" height="19" rx="1" fill="#f4b942"/>
+</svg>

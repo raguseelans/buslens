@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Loading</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      try {
+        document.documentElement.setAttribute(
+          "data-mode",
+          localStorage.getItem("buslens-mode") === "light" ? "light" : "dark",
+        );
+      } catch (e) {
+        document.documentElement.setAttribute("data-mode", "dark");
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="app/style.css?v=37f920ce52" />
+  </head>
+  <body>
+    <div class="dash no-print">
+      <div class="dash-top">
+        <a class="brand" href="#/"></a>
+        <div id="account" class="acct"></div>
+      </div>
+    </div>
+    <div id="teacherbar" class="teacherbar" hidden></div>
+    <div id="app"></div>
+    <footer class="site no-print"><span id="footer-account"></span></footer>
+    <div id="status" class="vh" role="status" aria-live="polite"></div>
+    <noscript
+      ><p style="padding: 1rem">
+        This site needs JavaScript to show the articles. Please turn it on and reload.
+      </p></noscript
+    >
+
+    <dialog id="login">
+      <form method="dialog" id="loginform">
+        <h2 style="font-size: 1.15rem; margin: 0">Teacher login</h2>
+        <label for="pw" style="font-size: 0.9rem; color: var(--muted)">Department password</label>
+        <input id="pw" type="password" autocomplete="current-password" required />
+        <p class="err" id="loginerr" hidden></p>
+        <div class="row">
+          <button class="btn" type="button" id="logincancel">Cancel</button
+          ><button class="btn primary" type="submit">Log in</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="importmap">{"imports": {"./app/blocks/data.js": "./app/blocks/data.js?v=37f920ce52", "./app/blocks/discuss.js": "./app/blocks/discuss.js?v=37f920ce52", "./app/blocks/index.js": "./app/blocks/index.js?v=37f920ce52", "./app/blocks/practice.js": "./app/blocks/practice.js?v=37f920ce52", "./app/blocks/related.js": "./app/blocks/related.js?v=37f920ce52", "./app/blocks/summary.js": "./app/blocks/summary.js?v=37f920ce52", "./app/blocks/terms.js": "./app/blocks/terms.js?v=37f920ce52", "./app/blocks/theory.js": "./app/blocks/theory.js?v=37f920ce52", "./app/charts/bar.js": "./app/charts/bar.js?v=37f920ce52", "./app/charts/parts.js": "./app/charts/parts.js?v=37f920ce52", "./app/charts/scale.js": "./app/charts/scale.js?v=37f920ce52", "./app/charts/table.js": "./app/charts/table.js?v=37f920ce52", "./app/charts/trend.js": "./app/charts/trend.js?v=37f920ce52", "./app/components/article.js": "./app/components/article.js?v=37f920ce52", "./app/components/chrome.js": "./app/components/chrome.js?v=37f920ce52", "./app/components/digest.js": "./app/components/digest.js?v=37f920ce52", "./app/components/hero.js": "./app/components/hero.js?v=37f920ce52", "./app/components/home.js": "./app/components/home.js?v=37f920ce52", "./app/components/spec.js": "./app/components/spec.js?v=37f920ce52", "./app/components/teacher.js": "./app/components/teacher.js?v=37f920ce52", "./app/crypto.js": "./app/crypto.js?v=37f920ce52", "./app/curriculum.js": "./app/curriculum.js?v=37f920ce52", "./app/diagrams/index.js": "./app/diagrams/index.js?v=37f920ce52", "./app/main.js": "./app/main.js?v=37f920ce52", "./app/popover.js": "./app/popover.js?v=37f920ce52", "./app/progress.js": "./app/progress.js?v=37f920ce52", "./app/router.js": "./app/router.js?v=37f920ce52", "./app/store.js": "./app/store.js?v=37f920ce52", "./app/theme.js": "./app/theme.js?v=37f920ce52", "./app/theory-match.js": "./app/theory-match.js?v=37f920ce52", "./app/util.js": "./app/util.js?v=37f920ce52"}}</script>
+    <script type="module" src="app/main.js?v=37f920ce52"></script>
+  </body>
+</html>
