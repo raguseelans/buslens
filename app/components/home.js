@@ -77,14 +77,27 @@ function renderCards(ctx) {
         // With nothing searched or filtered, the newest article leads as a wider card.
         .map((e, i) => cardHtml(e, cur, ctx.isTeacher(), i === 0 && list.length > 2 && !active))
         .join("")
-    : '<p class="empty" style="grid-column:1/-1">No articles yet.</p>';
+    : '<p class="empty" style="grid-column:1/-1">No articles match. Try clearing the search or filters.</p>';
   const line = document.getElementById("filterline");
   if (line) {
     line.hidden = !active;
     document.getElementById("count").textContent =
-      list.length === 1 ? "1 article" : `${list.length} articles`;
+      (f.code
+        ? cur.label("filtered_by_spec", { code: f.code, title: cur.specTitle(f.code) }) + " · "
+        : "") +
+      list.length +
+      (list.length === 1 ? " article" : " articles");
   }
 }
+
+const options = (pairs, current, all) =>
+  `<option value="">${esc(all)}</option>` +
+  pairs
+    .map(
+      ([v, l]) =>
+        `<option value="${esc(v)}"${String(v) === String(current) ? " selected" : ""}>${esc(l)}</option>`,
+    )
+    .join("");
 
 export function renderHome(ctx) {
   const { cur, store } = ctx,
@@ -95,12 +108,30 @@ export function renderHome(ctx) {
   const masthead = document.getElementById("masthead");
   if (masthead)
     masthead.innerHTML = `<div class="masthead"><p class="date">${esc(today())}</p><p class="logo">${wordmarkHtml(site.name)}</p></div>`;
+  const f = store.state.filters;
+  const statuses = store.isTeacher()
+    ? [...cur.config.statuses.map((s) => s.label), cur.label("not_relevant")]
+    : [];
   app.innerHTML =
     '<div class="dash" style="padding-top:0">' +
+    (statuses.length
+      ? '<div class="filters no-print">' +
+        `<select id="fst" aria-label="Filter by status">${options(
+          statuses.map((s) => [s, s]),
+          f.status,
+          "All statuses",
+        )}</select></div>`
+      : "") +
     '<div class="filterline no-print" id="filterline" hidden>' +
     '<p class="count" id="count"></p>' +
-    '<button type="button" class="linkbtn" id="fclear">Clear filters</button>' +
+    `<button type="button" class="linkbtn" id="fclear">${esc(cur.label("clear_filters"))}</button>` +
     '</div><div class="picker" id="cards"></div></div>';
+  const status = document.getElementById("fst");
+  if (status)
+    status.onchange = (e) => {
+      store.setFilter("status", e.target.value);
+      renderCards(ctx);
+    };
   document.getElementById("fclear").onclick = () => {
     store.state.filters = { q: "", theme: "", source: "", status: "", code: "" };
     ctx.render();

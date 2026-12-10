@@ -450,6 +450,25 @@ p {
   color: var(--muted);
   font-size: 0.9rem;
 }
+/* the teacher-only status filter, shown above the filter line */
+.filters {
+  padding: 1.2rem 0 0;
+}
+.filters select {
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.filters select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+  outline: none;
+}
 .picker {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
