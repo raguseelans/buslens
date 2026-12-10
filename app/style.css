@@ -35,11 +35,11 @@
   --dot-green: #1f7a45;
   --dot-orange: #b45309;
   --dot-purple: #6b3fa0;
-  --serif: "Roboto Slab", "Literata", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --body-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --serif: "Zilla Slab", "Literata", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --body-serif: "Spectral", Georgia, "Iowan Old Style", "Times New Roman", serif;
   --sans:
-    "Inter", "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
+    "Libre Franklin", "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 [data-colour="blue"] {
