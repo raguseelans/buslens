@@ -1,6 +1,15 @@
 // The home page: search, filters and a card for each article. Cards are built from index entries only.
 import { esc, fmtDate } from "../util.js";
-import { articleHref, digestHref, specHref } from "../router.js";
+import { articleHref } from "../router.js";
+import { wordmarkHtml } from "./chrome.js";
+
+const today = () =>
+  new Date().toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 function statusOf(e, cur) {
   return e.relevant
@@ -104,15 +113,13 @@ export function renderHome(ctx) {
     ? [...cur.config.statuses.map((s) => s.label), cur.label("not_relevant")]
     : [];
   const site = cur.config.site;
+  const masthead = document.getElementById("masthead");
+  if (masthead)
+    masthead.innerHTML = `<div class="masthead"><p class="date">${esc(today())}</p><p class="logo">${wordmarkHtml(site.name)}</p></div>`;
   app.innerHTML =
     `<div class="dash" style="padding-top:0"><div class="intro"><h1>${esc(site.home_title)}</h1><p>${esc(site.home_intro)}</p></div>` +
     '<div class="filters no-print" role="search">' +
     `<input id="fq" type="search" placeholder="Search headlines, topics or terms" aria-label="Search articles" value="${esc(f.q)}">` +
-    `<select id="ft" aria-label="Filter by theme">${options(
-      cur.themes.map((t) => [t.id, t.label]),
-      f.theme,
-      "All themes",
-    )}</select>` +
     `<select id="fs" aria-label="Filter by source">${options(
       sources.map((s) => [s, s]),
       f.source,
@@ -126,8 +133,6 @@ export function renderHome(ctx) {
         )}</select>`
       : "") +
     '<div class="filterlinks">' +
-    `<a class="linkbtn" href="${specHref()}">${esc(cur.label("browse_spec"))}</a>` +
-    `<a class="linkbtn" href="${digestHref()}">${esc(cur.label("weekly_digest"))}</a>` +
     `<button type="button" class="linkbtn" id="fclear" hidden>${esc(cur.label("clear_filters"))}</button>` +
     "</div>" +
     '</div><p class="count" id="count"></p><div class="picker" id="cards"></div></div>';
@@ -140,7 +145,6 @@ export function renderHome(ctx) {
       };
   };
   bind("fq", "q");
-  bind("ft", "theme");
   bind("fs", "source");
   bind("fst", "status");
   document.getElementById("fclear").onclick = () => {

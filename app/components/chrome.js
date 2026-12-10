@@ -1,5 +1,47 @@
-// Top bar buttons (light/dark, teacher login and logout) and the login dialog.
+// Top bar buttons (light/dark, teacher login and logout), the login dialog, and the site nav
+// (the row of theme links shown on every page).
 import { toggleMode } from "../theme.js";
+import { esc } from "../util.js";
+import { homeHref, digestHref, specHref } from "../router.js";
+
+// Splits a two-word site name like "BusLens" into its two halves, the second shown in the accent
+// colour. Used for both the small top-bar wordmark and the big masthead logo.
+export function wordmarkHtml(name) {
+  const [, first, second] = /^([A-Z][a-z]+)([A-Z].*)$/.exec(name) || [, name, ""];
+  return `<span class="wordmark">${esc(first)}<b>${esc(second)}</b></span>`;
+}
+
+// The nav is the same on every page and never changes while the page is open, so it is drawn
+// once at start-up rather than re-rendered on every route change.
+export function renderNav(ctx) {
+  const nav = document.getElementById("sitenav");
+  if (!nav) return;
+  const cur = ctx.cur;
+  const items = cur.themes
+    .map(
+      (t) =>
+        `<li><a href="${homeHref()}" data-theme="${esc(t.id)}"><span class="dot ${esc(t.colour_key)}"></span>${esc(t.name)}</a></li>`,
+    )
+    .join("");
+  nav.innerHTML =
+    `<ul><li><a class="home" href="${homeHref()}">Home</a></li>${items}` +
+    `<li><a href="${digestHref()}">${esc(cur.label("weekly_digest"))}</a></li>` +
+    `<li><a href="${specHref()}">${esc(cur.label("browse_spec"))}</a></li></ul>`;
+  nav.querySelectorAll("a[data-theme]").forEach((a) => {
+    a.onclick = (e) => {
+      e.preventDefault();
+      ctx.store.setFilter("theme", a.dataset.theme);
+      if (location.hash === homeHref()) ctx.render();
+      else location.hash = homeHref();
+    };
+  });
+  nav.querySelector("a.home").onclick = (e) => {
+    if (location.hash !== homeHref()) return;
+    e.preventDefault();
+    ctx.store.state.filters = { q: "", theme: "", source: "", status: "", code: "" };
+    ctx.render();
+  };
+}
 
 export function renderAccount(ctx) {
   const el = document.getElementById("account");

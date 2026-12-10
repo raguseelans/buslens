@@ -4,7 +4,7 @@ import { makeCurriculum } from "./curriculum.js";
 import { currentRoute, onRouteChange } from "./router.js";
 import { initMode } from "./theme.js";
 import { esc, focusHeading, jumpToSection } from "./util.js";
-import { renderAccount, initLogin } from "./components/chrome.js";
+import { renderAccount, initLogin, renderNav, wordmarkHtml } from "./components/chrome.js";
 import { renderTeacherBar } from "./components/teacher.js";
 import { renderHome } from "./components/home.js";
 import { renderArticle } from "./components/article.js";
@@ -30,6 +30,8 @@ async function render(force) {
   }
   document.body.dataset.colour = "";
   renderAccount(ctx);
+  const masthead = document.getElementById("masthead");
+  if (masthead && route.name !== "home") masthead.innerHTML = "";
   shown = null;
   if (route.name === "article") {
     await renderArticle(ctx, route.id);
@@ -52,9 +54,9 @@ async function start() {
     return;
   }
   const site = ctx.cur.config.site;
-  const [, first, second] = /^([A-Z][a-z]+)([A-Z].*)$/.exec(site.name) || [, site.name, ""];
   document.querySelector(".brand").innerHTML =
-    `<span class="wordmark">${esc(first)}<b>${esc(second)}</b></span><span class="tag-line">${esc(site.tagline)}</span>`;
+    wordmarkHtml(site.name) + `<span class="tag-line">${esc(site.tagline)}</span>`;
+  renderNav(ctx);
   initLogin(ctx);
   onRouteChange(render);
   render();
