@@ -2,7 +2,7 @@
 // (the row of theme links shown on every page).
 import { toggleMode } from "../theme.js";
 import { esc } from "../util.js";
-import { homeHref, digestHref, specHref } from "../router.js";
+import { homeHref, digestHref } from "../router.js";
 
 // Splits a two-word site name like "BusLens" into its two halves, the second shown in the accent
 // colour. Used for both the small top-bar wordmark and the big masthead logo.
@@ -25,8 +25,7 @@ export function renderNav(ctx) {
     .join("");
   nav.innerHTML =
     `<ul><li><a class="home" href="${homeHref()}">Home</a></li>${items}` +
-    `<li><a href="${digestHref()}">${esc(cur.label("weekly_digest"))}</a></li>` +
-    `<li><a href="${specHref()}">${esc(cur.label("browse_spec"))}</a></li></ul>`;
+    `<li><a href="${digestHref()}">${esc(cur.label("weekly_digest"))}</a></li></ul>`;
   nav.querySelectorAll("a[data-theme]").forEach((a) => {
     a.onclick = (e) => {
       e.preventDefault();

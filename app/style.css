@@ -8,14 +8,14 @@
   --dg-b: #2f7d57;
   --dg-loss: #c2410c;
   color-scheme: light;
-  --bg: #f1efe8;
-  --surface: #f1efe8;
-  --ink: #1a1a1a;
+  --bg: #f2f1ed;
+  --surface: #f2f1ed;
+  --ink: #1a1a17;
   --muted: #6b6559;
   --line: #d9d5c9;
-  --accent: #6b3fa0;
-  --accent-soft: #e5daf3;
-  --accent-rgb: 107, 63, 160;
+  --accent: #b8531a;
+  --accent-soft: #f3e0d2;
+  --accent-rgb: 184, 83, 26;
   --on-accent: #ffffff;
   --hi: #a4560a;
   --hi-soft: #f8e9d6;
@@ -28,9 +28,9 @@
   --warn-line: #ecd9a4;
   --glow-a: 0.08;
   --shadow-a: 0.22;
-  --topbar-bg: #17140f;
+  --topbar-bg: #1a1a17;
   --topbar-ink: #ffffff;
-  --logo-accent: #c2572a;
+  --logo-accent: #b8531a;
   --dot-blue: #1d5fa8;
   --dot-green: #1f7a45;
   --dot-orange: #b45309;
@@ -80,15 +80,15 @@ html[data-mode="dark"] {
   --dg-b: #5fd18b;
   --dg-loss: #f08a5b;
   color-scheme: dark;
-  --bg: #0e1013;
-  --surface: #181c21;
-  --ink: #e6e9ec;
-  --muted: #a1abb5;
-  --line: #2f363e;
-  --accent: #c3ccd6;
-  --accent-soft: #262d35;
-  --accent-rgb: 195, 204, 214;
-  --on-accent: #06151a;
+  --bg: #1a1a17;
+  --surface: #211f1a;
+  --ink: #f2f1ed;
+  --muted: #a39e93;
+  --line: #3a362e;
+  --accent: #ee8040;
+  --accent-soft: #3a2414;
+  --accent-rgb: 238, 128, 64;
+  --on-accent: #1a1a17;
   --hi: #f0b36b;
   --hi-soft: #3a2b17;
   --good: #7fd39a;
@@ -100,6 +100,7 @@ html[data-mode="dark"] {
   --warn-line: #5c4520;
   --glow-a: 0.2;
   --shadow-a: 0.5;
+  --logo-accent: #ee8040;
 }
 html[data-mode="dark"] [data-colour="blue"] {
   --bg: #0b1624;
@@ -381,43 +382,6 @@ p {
   color: var(--accent);
   margin: 0 0 0.6rem;
   max-width: none;
-}
-.filters {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.6rem;
-  margin: 1.2rem 0 0.9rem;
-}
-@media (min-width: 680px) {
-  .filters {
-    grid-template-columns: 2fr 1fr 1fr;
-  }
-}
-.filters input,
-.filters select {
-  font: inherit;
-  font-family: var(--sans);
-  font-size: 1rem; /* under 16px, iOS zooms the page when the field is tapped */
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  width: 100%;
-  min-width: 0;
-}
-.filters input:focus,
-.filters select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
-  outline: none;
-}
-.count {
-  color: var(--muted);
-  font: 0.78rem var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin: 0 0 0.7rem;
 }
 .picker {
   display: grid;
@@ -1432,7 +1396,6 @@ dialog .row {
   .spectheme summary,
   .specrow,
   .brand,
-  .filters select,
   .tick,
   .foldbtn,
   .chartdata summary,
@@ -1679,26 +1642,6 @@ a.specrow:hover {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-/* the shortcut buttons sit in their own row under the search and filters */
-.filterlinks {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-.filterlinks .linkbtn {
-  flex: 1 1 100%;
-}
-@media (min-width: 680px) {
-  .filterlinks .linkbtn {
-    flex: 0 0 auto;
-    padding-inline: 1.1rem;
-  }
-}
-.filters a.linkbtn {
-  text-decoration: none;
-  text-align: center;
 }
 .dash nav .back {
   display: inline-block;
