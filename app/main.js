@@ -4,7 +4,13 @@ import { makeCurriculum } from "./curriculum.js";
 import { currentRoute, onRouteChange } from "./router.js";
 import { initMode } from "./theme.js";
 import { esc, focusHeading, jumpToSection } from "./util.js";
-import { renderAccount, initLogin, renderNav, wordmarkHtml } from "./components/chrome.js";
+import {
+  renderAccount,
+  initLogin,
+  initSearch,
+  renderNav,
+  wordmarkHtml,
+} from "./components/chrome.js";
 import { renderTeacherBar } from "./components/teacher.js";
 import { renderHome } from "./components/home.js";
 import { renderArticle } from "./components/article.js";
@@ -58,6 +64,7 @@ async function start() {
     wordmarkHtml(site.name) + `<span class="tag-line">${esc(site.tagline)}</span>`;
   renderNav(ctx);
   initLogin(ctx);
+  initSearch(ctx);
   onRouteChange(render);
   render();
 }

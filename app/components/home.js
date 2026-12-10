@@ -55,6 +55,16 @@ export function cardHtml(e, cur, teacher, lead) {
   );
 }
 
+function sourceOptions(store, current) {
+  const sources = [...new Set(store.entries().map((e) => e.source))].sort();
+  return (
+    `<option value="">All sources</option>` +
+    sources
+      .map((s) => `<option value="${esc(s)}"${s === current ? " selected" : ""}>${esc(s)}</option>`)
+      .join("")
+  );
+}
+
 function renderCards(ctx) {
   const { cur, store } = ctx,
     f = store.state.filters,
@@ -87,7 +97,7 @@ function renderCards(ctx) {
 }
 
 export function renderHome(ctx) {
-  const { cur } = ctx,
+  const { cur, store } = ctx,
     app = document.getElementById("app");
   document.body.dataset.colour = "";
   ctx.renderTeacherBar(null);
@@ -95,8 +105,21 @@ export function renderHome(ctx) {
   const masthead = document.getElementById("masthead");
   if (masthead)
     masthead.innerHTML = `<div class="masthead"><p class="date">${esc(today())}</p><p class="logo">${wordmarkHtml(site.name)}</p></div>`;
+  const f = store.state.filters;
   app.innerHTML =
-    '<div class="dash" style="padding-top:0"><div class="picker" id="cards"></div></div>';
+    '<div class="dash" style="padding-top:0">' +
+    '<div class="searchpanel no-print" id="searchpanel" hidden>' +
+    `<input id="fq" type="search" value="${esc(f.q)}" placeholder="Search headlines, topics or terms" aria-label="Search headlines, topics or terms" />` +
+    `<select id="fs" aria-label="Filter by source">${sourceOptions(store, f.source)}</select>` +
+    '</div><div class="picker" id="cards"></div></div>';
+  document.getElementById("fq").oninput = (e) => {
+    store.setFilter("q", e.target.value);
+    renderCards(ctx);
+  };
+  document.getElementById("fs").onchange = (e) => {
+    store.setFilter("source", e.target.value);
+    renderCards(ctx);
+  };
   renderCards(ctx);
   document.title = `${cur.config.site.name}: ${cur.config.site.home_title}`;
 }

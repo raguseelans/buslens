@@ -70,6 +70,23 @@ export function renderAccount(ctx) {
     };
 }
 
+// The magnifier in the top bar: it goes to the home page (if not there already) and opens the
+// hidden search panel there, focusing its text box.
+export function initSearch(ctx) {
+  const btn = document.getElementById("searchbtn");
+  if (!btn) return;
+  btn.onclick = () => {
+    if (location.hash !== homeHref()) {
+      history.replaceState(null, "", homeHref());
+      ctx.render();
+    }
+    const panel = document.getElementById("searchpanel"),
+      input = document.getElementById("fq");
+    if (panel) panel.hidden = false;
+    if (input) input.focus();
+  };
+}
+
 export function initLogin(ctx) {
   const dialog = document.getElementById("login"),
     err = document.getElementById("loginerr");

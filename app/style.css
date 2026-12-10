@@ -31,6 +31,8 @@
   --topbar-bg: #1a1a17;
   --topbar-ink: #ffffff;
   --logo-accent: #b8531a;
+  --nav-bg: #1a1a17;
+  --nav-ink: #ffffff;
   --dot-blue: #1d5fa8;
   --dot-green: #1f7a45;
   --dot-orange: #b45309;
@@ -101,6 +103,8 @@ html[data-mode="dark"] {
   --glow-a: 0.2;
   --shadow-a: 0.5;
   --logo-accent: #ee8040;
+  --nav-bg: #f2f1ed;
+  --nav-ink: #1a1a17;
 }
 html[data-mode="dark"] [data-colour="blue"] {
   --bg: #0b1624;
@@ -232,10 +236,9 @@ p {
   max-width: 1120px;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  padding: 0.85rem max(1.25rem, env(safe-area-inset-right, 0px)) 0.85rem
+  gap: 0.75rem;
+  padding: 0.5rem max(1.25rem, env(safe-area-inset-right, 0px)) 0.5rem
     max(1.25rem, env(safe-area-inset-left, 0px));
 }
 .dash-top a.brand {
@@ -264,12 +267,13 @@ p {
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  margin-left: auto;
 }
-.acct .linkbtn,
-.acct .iconbtn {
+.topbar .linkbtn,
+.topbar .iconbtn {
   color: var(--topbar-ink);
 }
-.acct .linkbtn {
+.topbar .linkbtn {
   background: none;
   border-color: rgba(255, 255, 255, 0.3);
 }
@@ -293,7 +297,7 @@ p {
 .masthead {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 1.6rem max(1.25rem, env(safe-area-inset-right, 0px)) 1.1rem
+  padding: 1.1rem max(1.25rem, env(safe-area-inset-right, 0px)) 0.7rem
     max(1.25rem, env(safe-area-inset-left, 0px));
   text-align: center;
   font-family: var(--sans);
@@ -301,7 +305,8 @@ p {
 .masthead .date {
   font-size: 0.85rem;
   color: var(--muted);
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.4rem;
+  max-width: none;
 }
 .masthead .logo {
   font-family: var(--serif);
@@ -309,10 +314,12 @@ p {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
+  margin: 0;
+  max-width: none;
 }
-/* the site nav: a horizontal row of links, present on every page */
+/* the site nav: a horizontal row of links, present on every page, filled with its own colour */
 .sitenav {
-  background: var(--bg);
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--line);
 }
 .sitenav ul {
@@ -336,14 +343,14 @@ p {
   align-items: center;
   gap: 0.5rem;
   padding: 0.85rem 0;
-  color: var(--ink);
+  color: var(--nav-ink);
   text-decoration: none;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
 }
 .sitenav a.home {
   font-weight: 600;
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--nav-ink);
 }
 .sitenav .dot {
   width: 0.5rem;
@@ -383,6 +390,40 @@ p {
   margin: 0 0 0.6rem;
   max-width: none;
 }
+/* the search panel: hidden until the magnifier in the top bar opens it */
+.searchpanel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.2rem 0 0.9rem;
+}
+.searchpanel[hidden] {
+  display: none;
+}
+.searchpanel input,
+.searchpanel select {
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 1rem; /* under 16px, iOS zooms the page when the field is tapped */
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 0;
+}
+.searchpanel input {
+  flex: 2 1 240px;
+}
+.searchpanel select {
+  flex: 1 1 160px;
+}
+.searchpanel input:focus,
+.searchpanel select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+  outline: none;
+}
 .picker {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -392,9 +433,6 @@ p {
 @media (max-width: 860px) {
   .picker {
     grid-template-columns: 1fr;
-  }
-  .pick.lead {
-    grid-column: auto;
   }
 }
 .pick {
@@ -442,8 +480,8 @@ p {
 }
 .pick h2 {
   font-family: var(--serif);
-  font-size: 1.3rem;
-  line-height: 1.25;
+  font-size: 1.5rem;
+  line-height: 1.15;
   margin: 0.2rem 0 0.5rem;
   font-weight: 700;
 }
@@ -465,8 +503,10 @@ p {
 .pick.lead {
   grid-column: span 2;
 }
-.pick.lead h2 {
-  font-size: 2rem;
+@media (max-width: 860px) {
+  .pick.lead {
+    grid-column: auto;
+  }
 }
 .clamp {
   display: -webkit-box;
@@ -481,7 +521,16 @@ p {
 }
 .pick.lead .clamp {
   -webkit-line-clamp: 3;
-  font-size: 1.05rem;
+}
+/* the lead card only gets the larger type where it is actually wider (two columns) */
+@media (min-width: 861px) {
+  .pick.lead h2 {
+    font-size: 2.6rem;
+    line-height: 1.04;
+  }
+  .pick.lead .clamp {
+    font-size: 1.12rem;
+  }
 }
 .reason {
   font-size: 0.9rem;
@@ -1935,8 +1984,8 @@ a.specrow:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2rem;
+  height: 2rem;
   padding: 0;
 }
 footer.site .linkbtn {
