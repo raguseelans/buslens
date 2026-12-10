@@ -321,6 +321,9 @@ p {
 .sitenav {
   background: var(--nav-bg);
   border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 .sitenav ul {
   max-width: 1120px;
@@ -348,7 +351,7 @@ p {
   white-space: nowrap;
   border-bottom: 2px solid transparent;
 }
-.sitenav a.home {
+.sitenav a[aria-current="page"] {
   font-weight: 600;
   border-bottom-color: var(--nav-ink);
 }
@@ -390,39 +393,62 @@ p {
   margin: 0 0 0.6rem;
   max-width: none;
 }
-/* the search panel: hidden until the magnifier in the top bar opens it */
+/* the search panel: a full-width bar between the top bar and the masthead, hidden until the
+   magnifier opens it; it stays in the document on every page so it survives route changes. */
 .searchpanel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 1.2rem 0 0.9rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 .searchpanel[hidden] {
   display: none;
 }
-.searchpanel input,
-.searchpanel select {
+.searchpanel .sp-form {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem max(1.25rem, env(safe-area-inset-right, 0px)) 0.9rem
+    max(1.25rem, env(safe-area-inset-left, 0px));
+}
+.searchpanel input {
   font: inherit;
   font-family: var(--sans);
   font-size: 1rem; /* under 16px, iOS zooms the page when the field is tapped */
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--bg);
   color: var(--ink);
   min-width: 0;
-}
-.searchpanel input {
   flex: 2 1 240px;
 }
-.searchpanel select {
-  flex: 1 1 160px;
-}
-.searchpanel input:focus,
-.searchpanel select:focus {
+.searchpanel input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
   outline: none;
+}
+.searchpanel .linkbtn {
+  flex: 0 0 auto;
+}
+/* the result count and "clear filters" line, shown on the home page only while a filter is active */
+.filterline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+.filterline[hidden] {
+  display: none;
+}
+.filterline .count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 .picker {
   display: grid;

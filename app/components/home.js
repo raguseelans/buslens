@@ -55,20 +55,11 @@ export function cardHtml(e, cur, teacher, lead) {
   );
 }
 
-function sourceOptions(store, current) {
-  const sources = [...new Set(store.entries().map((e) => e.source))].sort();
-  return (
-    `<option value="">All sources</option>` +
-    sources
-      .map((s) => `<option value="${esc(s)}"${s === current ? " selected" : ""}>${esc(s)}</option>`)
-      .join("")
-  );
-}
-
 function renderCards(ctx) {
   const { cur, store } = ctx,
     f = store.state.filters,
-    q = f.q.trim().toLowerCase();
+    q = f.q.trim().toLowerCase(),
+    active = !!(f.q || f.theme || f.source || f.status || f.code);
   const list = store
     .entries()
     .filter((e) => {
@@ -84,16 +75,15 @@ function renderCards(ctx) {
   document.getElementById("cards").innerHTML = list.length
     ? list
         // With nothing searched or filtered, the newest article leads as a wider card.
-        .map((e, i) =>
-          cardHtml(
-            e,
-            cur,
-            ctx.isTeacher(),
-            i === 0 && list.length > 2 && !(f.q || f.theme || f.source || f.status || f.code),
-          ),
-        )
+        .map((e, i) => cardHtml(e, cur, ctx.isTeacher(), i === 0 && list.length > 2 && !active))
         .join("")
     : '<p class="empty" style="grid-column:1/-1">No articles yet.</p>';
+  const line = document.getElementById("filterline");
+  if (line) {
+    line.hidden = !active;
+    document.getElementById("count").textContent =
+      list.length === 1 ? "1 article" : `${list.length} articles`;
+  }
 }
 
 export function renderHome(ctx) {
@@ -105,21 +95,17 @@ export function renderHome(ctx) {
   const masthead = document.getElementById("masthead");
   if (masthead)
     masthead.innerHTML = `<div class="masthead"><p class="date">${esc(today())}</p><p class="logo">${wordmarkHtml(site.name)}</p></div>`;
-  const f = store.state.filters;
   app.innerHTML =
     '<div class="dash" style="padding-top:0">' +
-    '<div class="searchpanel no-print" id="searchpanel" hidden>' +
-    `<input id="fq" type="search" value="${esc(f.q)}" placeholder="Search headlines, topics or terms" aria-label="Search headlines, topics or terms" />` +
-    `<select id="fs" aria-label="Filter by source">${sourceOptions(store, f.source)}</select>` +
+    '<div class="filterline no-print" id="filterline" hidden>' +
+    '<p class="count" id="count"></p>' +
+    '<button type="button" class="linkbtn" id="fclear">Clear filters</button>' +
     '</div><div class="picker" id="cards"></div></div>';
-  document.getElementById("fq").oninput = (e) => {
-    store.setFilter("q", e.target.value);
-    renderCards(ctx);
+  document.getElementById("fclear").onclick = () => {
+    store.state.filters = { q: "", theme: "", source: "", status: "", code: "" };
+    ctx.render();
   };
-  document.getElementById("fs").onchange = (e) => {
-    store.setFilter("source", e.target.value);
-    renderCards(ctx);
-  };
+  ctx.refreshCards = () => renderCards(ctx);
   renderCards(ctx);
   document.title = `${cur.config.site.name}: ${cur.config.site.home_title}`;
 }

@@ -22,12 +22,19 @@
       href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Spectral:wght@400;600&family=Libre+Franklin:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="app/style.css?v=c7c3dabbfc" />
+    <link rel="stylesheet" href="app/style.css?v=6888b2397e" />
   </head>
   <body>
     <header class="topbar no-print">
       <div class="dash-top">
-        <button type="button" class="linkbtn iconbtn" id="searchbtn" aria-label="Search articles">
+        <button
+          type="button"
+          class="linkbtn iconbtn"
+          id="searchbtn"
+          aria-label="Search articles"
+          aria-expanded="false"
+          aria-controls="searchpanel"
+        >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <circle
               cx="10.5"
@@ -50,6 +57,7 @@
         <div id="account" class="acct"></div>
       </div>
     </header>
+    <div id="searchpanel" class="searchpanel no-print" hidden></div>
     <div id="masthead" class="no-print"></div>
     <nav id="sitenav" class="sitenav no-print" aria-label="Site"></nav>
     <div id="teacherbar" class="teacherbar" hidden></div>
@@ -74,7 +82,7 @@
         </div>
       </form>
     </dialog>
-    <script type="importmap">{"imports": {"./app/blocks/data.js": "./app/blocks/data.js?v=c7c3dabbfc", "./app/blocks/discuss.js": "./app/blocks/discuss.js?v=c7c3dabbfc", "./app/blocks/index.js": "./app/blocks/index.js?v=c7c3dabbfc", "./app/blocks/practice.js": "./app/blocks/practice.js?v=c7c3dabbfc", "./app/blocks/related.js": "./app/blocks/related.js?v=c7c3dabbfc", "./app/blocks/summary.js": "./app/blocks/summary.js?v=c7c3dabbfc", "./app/blocks/terms.js": "./app/blocks/terms.js?v=c7c3dabbfc", "./app/blocks/theory.js": "./app/blocks/theory.js?v=c7c3dabbfc", "./app/charts/bar.js": "./app/charts/bar.js?v=c7c3dabbfc", "./app/charts/parts.js": "./app/charts/parts.js?v=c7c3dabbfc", "./app/charts/scale.js": "./app/charts/scale.js?v=c7c3dabbfc", "./app/charts/table.js": "./app/charts/table.js?v=c7c3dabbfc", "./app/charts/trend.js": "./app/charts/trend.js?v=c7c3dabbfc", "./app/components/article.js": "./app/components/article.js?v=c7c3dabbfc", "./app/components/chrome.js": "./app/components/chrome.js?v=c7c3dabbfc", "./app/components/digest.js": "./app/components/digest.js?v=c7c3dabbfc", "./app/components/hero.js": "./app/components/hero.js?v=c7c3dabbfc", "./app/components/home.js": "./app/components/home.js?v=c7c3dabbfc", "./app/components/spec.js": "./app/components/spec.js?v=c7c3dabbfc", "./app/components/teacher.js": "./app/components/teacher.js?v=c7c3dabbfc", "./app/crypto.js": "./app/crypto.js?v=c7c3dabbfc", "./app/curriculum.js": "./app/curriculum.js?v=c7c3dabbfc", "./app/diagrams/index.js": "./app/diagrams/index.js?v=c7c3dabbfc", "./app/main.js": "./app/main.js?v=c7c3dabbfc", "./app/popover.js": "./app/popover.js?v=c7c3dabbfc", "./app/progress.js": "./app/progress.js?v=c7c3dabbfc", "./app/router.js": "./app/router.js?v=c7c3dabbfc", "./app/store.js": "./app/store.js?v=c7c3dabbfc", "./app/theme.js": "./app/theme.js?v=c7c3dabbfc", "./app/theory-match.js": "./app/theory-match.js?v=c7c3dabbfc", "./app/util.js": "./app/util.js?v=c7c3dabbfc"}}</script>
-    <script type="module" src="app/main.js?v=c7c3dabbfc"></script>
+    <script type="importmap">{"imports": {"./app/blocks/data.js": "./app/blocks/data.js?v=6888b2397e", "./app/blocks/discuss.js": "./app/blocks/discuss.js?v=6888b2397e", "./app/blocks/index.js": "./app/blocks/index.js?v=6888b2397e", "./app/blocks/practice.js": "./app/blocks/practice.js?v=6888b2397e", "./app/blocks/related.js": "./app/blocks/related.js?v=6888b2397e", "./app/blocks/summary.js": "./app/blocks/summary.js?v=6888b2397e", "./app/blocks/terms.js": "./app/blocks/terms.js?v=6888b2397e", "./app/blocks/theory.js": "./app/blocks/theory.js?v=6888b2397e", "./app/charts/bar.js": "./app/charts/bar.js?v=6888b2397e", "./app/charts/parts.js": "./app/charts/parts.js?v=6888b2397e", "./app/charts/scale.js": "./app/charts/scale.js?v=6888b2397e", "./app/charts/table.js": "./app/charts/table.js?v=6888b2397e", "./app/charts/trend.js": "./app/charts/trend.js?v=6888b2397e", "./app/components/article.js": "./app/components/article.js?v=6888b2397e", "./app/components/chrome.js": "./app/components/chrome.js?v=6888b2397e", "./app/components/digest.js": "./app/components/digest.js?v=6888b2397e", "./app/components/hero.js": "./app/components/hero.js?v=6888b2397e", "./app/components/home.js": "./app/components/home.js?v=6888b2397e", "./app/components/spec.js": "./app/components/spec.js?v=6888b2397e", "./app/components/teacher.js": "./app/components/teacher.js?v=6888b2397e", "./app/crypto.js": "./app/crypto.js?v=6888b2397e", "./app/curriculum.js": "./app/curriculum.js?v=6888b2397e", "./app/diagrams/index.js": "./app/diagrams/index.js?v=6888b2397e", "./app/main.js": "./app/main.js?v=6888b2397e", "./app/popover.js": "./app/popover.js?v=6888b2397e", "./app/progress.js": "./app/progress.js?v=6888b2397e", "./app/router.js": "./app/router.js?v=6888b2397e", "./app/store.js": "./app/store.js?v=6888b2397e", "./app/theme.js": "./app/theme.js?v=6888b2397e", "./app/theory-match.js": "./app/theory-match.js?v=6888b2397e", "./app/util.js": "./app/util.js?v=6888b2397e"}}</script>
+    <script type="module" src="app/main.js?v=6888b2397e"></script>
   </body>
 </html>

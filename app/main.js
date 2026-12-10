@@ -20,6 +20,7 @@ import { renderDigest } from "./components/digest.js";
 const ctx = {
   store,
   cur: null,
+  refreshCards: null, // set by home.js while it is showing, so the search panel can redraw just the cards
   isTeacher: () => store.isTeacher(),
   render: () => render(true),
   rerender: () => render(true),
@@ -35,7 +36,9 @@ async function render(force) {
     return;
   }
   document.body.dataset.colour = "";
+  ctx.refreshCards = null;
   renderAccount(ctx);
+  renderNav(ctx);
   const masthead = document.getElementById("masthead");
   if (masthead && route.name !== "home") masthead.innerHTML = "";
   shown = null;
@@ -62,7 +65,6 @@ async function start() {
   const site = ctx.cur.config.site;
   document.querySelector(".brand").innerHTML =
     wordmarkHtml(site.name) + `<span class="tag-line">${esc(site.tagline)}</span>`;
-  renderNav(ctx);
   initLogin(ctx);
   initSearch(ctx);
   onRouteChange(render);
