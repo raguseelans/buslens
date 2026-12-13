@@ -1,16 +1,6 @@
-// The home page: a card for each article, filtered by the site nav's theme links. Cards are built
-// from index entries only.
+// The home page: search, filters and a card for each article. Cards are built from index entries only.
 import { esc, fmtDate } from "../util.js";
-import { articleHref } from "../router.js";
-import { wordmarkHtml } from "./chrome.js";
-
-const today = () =>
-  new Date().toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+import { articleHref, digestHref, specHref } from "../router.js";
 
 function statusOf(e, cur) {
   return e.relevant
@@ -58,8 +48,7 @@ export function cardHtml(e, cur, teacher, lead) {
 function renderCards(ctx) {
   const { cur, store } = ctx,
     f = store.state.filters,
-    q = f.q.trim().toLowerCase(),
-    active = !!(f.q || f.theme || f.source || f.status || f.code);
+    q = f.q.trim().toLowerCase();
   const list = store
     .entries()
     .filter((e) => {
@@ -72,26 +61,31 @@ function renderCards(ctx) {
       return !q || haystack(e, cur).includes(q);
     })
     .sort((a, b) => (b.published || "").localeCompare(a.published || ""));
+  document.getElementById("count").textContent =
+    (f.code
+      ? cur.label("filtered_by_spec", { code: f.code, title: cur.specTitle(f.code) }) + " \u00b7 "
+      : "") +
+    list.length +
+    (list.length === 1 ? " article" : " articles");
+  const clear = document.getElementById("fclear");
+  if (clear) clear.hidden = !(f.q || f.theme || f.source || f.status || f.code);
   document.getElementById("cards").innerHTML = list.length
     ? list
         // With nothing searched or filtered, the newest article leads as a wider card.
-        .map((e, i) => cardHtml(e, cur, ctx.isTeacher(), i === 0 && list.length > 2 && !active))
+        .map((e, i) =>
+          cardHtml(
+            e,
+            cur,
+            ctx.isTeacher(),
+            i === 0 && list.length > 2 && !(f.q || f.theme || f.source || f.status || f.code),
+          ),
+        )
         .join("")
     : '<p class="empty" style="grid-column:1/-1">No articles match. Try clearing the search or filters.</p>';
-  const line = document.getElementById("filterline");
-  if (line) {
-    line.hidden = !active;
-    document.getElementById("count").textContent =
-      (f.code
-        ? cur.label("filtered_by_spec", { code: f.code, title: cur.specTitle(f.code) }) + " · "
-        : "") +
-      list.length +
-      (list.length === 1 ? " article" : " articles");
-  }
 }
 
 const options = (pairs, current, all) =>
-  `<option value="">${esc(all)}</option>` +
+  `<option value="">${all}</option>` +
   pairs
     .map(
       ([v, l]) =>
@@ -101,42 +95,58 @@ const options = (pairs, current, all) =>
 
 export function renderHome(ctx) {
   const { cur, store } = ctx,
+    f = store.state.filters,
     app = document.getElementById("app");
   document.body.dataset.colour = "";
   ctx.renderTeacherBar(null);
-  const site = cur.config.site;
-  const masthead = document.getElementById("masthead");
-  if (masthead)
-    masthead.innerHTML = `<div class="masthead"><p class="date">${esc(today())}</p><p class="logo">${wordmarkHtml(site.name)}</p></div>`;
-  const f = store.state.filters;
+  const sources = [...new Set(store.entries().map((e) => e.source))].sort();
   const statuses = store.isTeacher()
     ? [...cur.config.statuses.map((s) => s.label), cur.label("not_relevant")]
     : [];
+  const site = cur.config.site;
   app.innerHTML =
-    '<div class="dash" style="padding-top:0">' +
+    `<div class="dash" style="padding-top:0"><div class="intro"><h1>${esc(site.home_title)}</h1><p>${esc(site.home_intro)}</p></div>` +
+    '<div class="filters no-print" role="search">' +
+    `<input id="fq" type="search" placeholder="Search headlines, topics or terms" aria-label="Search articles" value="${esc(f.q)}">` +
+    `<select id="ft" aria-label="Filter by theme">${options(
+      cur.themes.map((t) => [t.id, t.label]),
+      f.theme,
+      "All themes",
+    )}</select>` +
+    `<select id="fs" aria-label="Filter by source">${options(
+      sources.map((s) => [s, s]),
+      f.source,
+      "All sources",
+    )}</select>` +
     (statuses.length
-      ? '<div class="filters no-print">' +
-        `<select id="fst" aria-label="Filter by status">${options(
+      ? `<select id="fst" aria-label="Filter by status">${options(
           statuses.map((s) => [s, s]),
           f.status,
           "All statuses",
-        )}</select></div>`
+        )}</select>`
       : "") +
-    '<div class="filterline no-print" id="filterline" hidden>' +
-    '<p class="count" id="count"></p>' +
-    `<button type="button" class="linkbtn" id="fclear">${esc(cur.label("clear_filters"))}</button>` +
-    '</div><div class="picker" id="cards"></div></div>';
-  const status = document.getElementById("fst");
-  if (status)
-    status.onchange = (e) => {
-      store.setFilter("status", e.target.value);
-      renderCards(ctx);
-    };
+    '<div class="filterlinks">' +
+    `<a class="linkbtn" href="${specHref()}">${esc(cur.label("browse_spec"))}</a>` +
+    `<a class="linkbtn" href="${digestHref()}">${esc(cur.label("weekly_digest"))}</a>` +
+    `<button type="button" class="linkbtn" id="fclear" hidden>${esc(cur.label("clear_filters"))}</button>` +
+    "</div>" +
+    '</div><p class="count" id="count"></p><div class="picker" id="cards"></div></div>';
+  const bind = (id, key) => {
+    const el = document.getElementById(id);
+    if (el)
+      el.oninput = el.onchange = (e) => {
+        store.setFilter(key, e.target.value);
+        renderCards(ctx);
+      };
+  };
+  bind("fq", "q");
+  bind("ft", "theme");
+  bind("fs", "source");
+  bind("fst", "status");
   document.getElementById("fclear").onclick = () => {
     store.state.filters = { q: "", theme: "", source: "", status: "", code: "" };
-    ctx.render();
+    renderHome(ctx);
   };
-  ctx.refreshCards = () => renderCards(ctx);
   renderCards(ctx);
   document.title = `${cur.config.site.name}: ${cur.config.site.home_title}`;
 }

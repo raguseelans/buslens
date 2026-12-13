@@ -113,20 +113,18 @@ export async function renderArticle(ctx, id) {
   ctx.renderTeacherBar(art);
 
   const parts = BLOCKS.map((b) => ({ b, html: b.render(art, ctx) })).filter((p) => p.html);
-  const toc =
-    '<nav class="toc no-print" aria-label="Contents">' +
+  app.innerHTML =
+    '<div class="layout"><nav class="toc no-print" aria-label="Contents"><a class="back" href="' +
+    homeHref() +
+    '">&larr; All articles</a><p>On this page</p>' +
     parts
       .map(
         (p) =>
           `<a href="${articleHref(art.id, "sec-" + p.b.id)}" data-scroll="sec-${p.b.id}">${esc(ctx.cur.label(p.b.navKey))}</a>`,
       )
       .join("") +
-    "</nav>";
-  app.innerHTML =
-    '<div class="layout"><a class="back no-print" href="' +
-    homeHref() +
-    '">&larr; All articles</a>' +
-    `<main>${heroHtml(art, ctx)}${toc}${parts.map((p) => p.html).join("")}</main></div>`;
+    "</nav>" +
+    `<main>${heroHtml(art, ctx)}${parts.map((p) => p.html).join("")}</main></div>`;
 
   app.querySelectorAll("nav.toc a[data-scroll]").forEach((l) => {
     // A real link: it changes the address, so Back and a reload return to that section. Choosing the section
