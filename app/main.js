@@ -4,7 +4,13 @@ import { makeCurriculum } from "./curriculum.js";
 import { currentRoute, onRouteChange } from "./router.js";
 import { initMode } from "./theme.js";
 import { esc, focusHeading, jumpToSection } from "./util.js";
-import { renderAccount, initLogin } from "./components/chrome.js";
+import {
+  renderAccount,
+  initLogin,
+  initSearch,
+  renderNav,
+  wordmarkHtml,
+} from "./components/chrome.js";
 import { renderTeacherBar } from "./components/teacher.js";
 import { renderHome } from "./components/home.js";
 import { renderArticle } from "./components/article.js";
@@ -14,6 +20,7 @@ import { renderDigest } from "./components/digest.js";
 const ctx = {
   store,
   cur: null,
+  refreshCards: null, // set by home.js while it is showing, so the search panel can redraw just the cards
   isTeacher: () => store.isTeacher(),
   render: () => render(true),
   rerender: () => render(true),
@@ -29,7 +36,11 @@ async function render(force) {
     return;
   }
   document.body.dataset.colour = "";
+  ctx.refreshCards = null;
   renderAccount(ctx);
+  renderNav(ctx);
+  const masthead = document.getElementById("masthead");
+  if (masthead && route.name !== "home") masthead.innerHTML = "";
   shown = null;
   if (route.name === "article") {
     await renderArticle(ctx, route.id);
@@ -52,10 +63,10 @@ async function start() {
     return;
   }
   const site = ctx.cur.config.site;
-  const [, first, second] = /^([A-Z][a-z]+)([A-Z].*)$/.exec(site.name) || [, site.name, ""];
   document.querySelector(".brand").innerHTML =
-    `<span class="wordmark">${esc(first)}<b>${esc(second)}</b></span><span class="tag-line">${esc(site.tagline)}</span>`;
+    wordmarkHtml(site.name) + `<span class="tag-line">${esc(site.tagline)}</span>`;
   initLogin(ctx);
+  initSearch(ctx);
   onRouteChange(render);
   render();
 }

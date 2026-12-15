@@ -31,18 +31,12 @@ export function heroHtml(art, ctx) {
 
   let intro = "";
   if (m && has(m.justification)) intro += `<p>${esc(m.justification)}</p>`;
-  if (m && has(m.cross_theme_note))
-    intro += `<p><b>${esc(cur.label("cross_theme"))}</b> ${esc(m.cross_theme_note)}</p>`;
   if (!art.relevance.relevant)
     intro += `<p><b>${esc(cur.label("not_relevant_note"))}</b> ${esc(art.relevance.reason)}</p>`;
 
   const site = cur.config.site;
-  const quietReview = status === "approved" && !teacher; // students see "reviewed" inside the source line
-  let banner = quietReview
-    ? ""
-    : status === "approved"
-      ? `<p class="banner reviewed">${esc(site.banner_reviewed)}</p>`
-      : `<p class="banner">${esc(site.banner_unreviewed)}</p>`;
+  let banner =
+    !teacher || status === "approved" ? "" : `<p class="banner">${esc(site.banner_unreviewed)}</p>`;
   if (!link && ctx.isTeacher())
     banner +=
       '<p class="banner warn">There is no link to the original article. Students need one before this is published.</p>';
@@ -51,7 +45,7 @@ export function heroHtml(art, ctx) {
     '<header class="hero">' +
     (theme ? `<p class="eyebrow">${esc(theme.label)} &middot; ${esc(m.primary)}</p>` : "") +
     `<div class="chips">${chips}</div><ul class="ptlist" hidden></ul><h1>${esc(meta.headline)}</h1>` +
-    `<p class="meta">${esc(cur.label("source_line", { source: meta.source, date: fmtDate(meta.published) }))}${quietReview ? " " + esc(site.banner_reviewed) + "." : ""}</p>${intro}${banner}` +
+    `<p class="meta">${esc(cur.label("source_line", { source: meta.source, date: fmtDate(meta.published) }))}</p>${intro}${banner}` +
     '<div class="toolbar no-print">' +
     (link
       ? `<a class="btn primary" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(cur.label("read_full"))} &#8599;</a>`

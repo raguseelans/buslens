@@ -1,4 +1,4 @@
-// Light and dark mode. Dark is the default. Printing always uses the light version.
+// Light and dark mode. Light is the default. Printing always uses the light version.
 
 const root = document.documentElement;
 const KEY = "buslens-mode";
